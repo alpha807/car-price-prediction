@@ -5,11 +5,9 @@ import pandas as pd
 import streamlit as st
 
 
-# تحديد مكان المشروع
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parent
 
-# مكان الموديل المحفوظ
-MODEL_PATH = PROJECT_ROOT / "models" / "car_price_model.joblib"
+MODEL_PATH = PROJECT_ROOT / "car_price_model.joblib"
 
 
 # إعدادات الصفحة
@@ -26,7 +24,7 @@ st.write("Predict the selling price of a used car.")
 
 # التأكد من وجود الموديل
 if not MODEL_PATH.exists():
-    st.error("Model file was not found. Run: python src/train.py")
+    st.error("Model file was not found.")
     st.stop()
 
 
